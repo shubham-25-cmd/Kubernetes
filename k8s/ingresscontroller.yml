@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: express-ingress
+  labels:
+    app.kubernetes.io/name: express-ingress
+    app.kubernetes.io/instance: express-ingress
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - http:
+        paths:
+
+          - path: /
+            pathType: Prefix
+
+            backend:
+              service:
+                name: express-service
+
+                port:
+                  number: 80
+
+          - path: /api/product
+            pathType: Prefix
+
+            backend:
+              service:
+                name: product-service
+
+                port:
+                  number: 80
